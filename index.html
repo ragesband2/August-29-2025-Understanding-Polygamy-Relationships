@@ -1,0 +1,150 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polygamy Relationships</title>
+    <script src="https://cdn.jsdelivr.net/npm/react@18.0.0/umd/react.development.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/react-dom@18.0.0/umd/react-dom.development.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@babel/standalone/babel.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"></link>
+    <style>
+        @keyframes glow {
+            0% { filter: hue-rotate(0deg) saturate(100%) brightness(100%); }
+            50% { filter: hue-rotate(30deg) saturate(150%) brightness(120%); box-shadow: 0 0 20px rgba(255, 215, 0, 0.7); }
+            100% { filter: hue-rotate(60deg) saturate(100%) brightness(100%); }
+        }
+        .glow-animation {
+            animation: glow 2s ease-in-out infinite;
+        }
+        body {
+            background-color: #f0f2f5;
+            font-family: Arial, sans-serif;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState } = React;
+
+        // Voice synthesis function
+        const speakText = (text) => {
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.rate = 1.0;
+                utterance.pitch = 1.0;
+                speechSynthesis.speak(utterance);
+            } else {
+                console.log("Speech synthesis not supported");
+            }
+        };
+
+        // Component for each relationship concept
+        const RelationshipCard = ({ title, description, image, audioText, isSuccess }) => {
+            return (
+                <div className="bg-white rounded-lg shadow-md p-6 mb-6">
+                    <h2 className="text-xl font-bold mb-2">{title}</h2>
+                    <p className="mb-4">{description}</p>
+                    <img 
+                        src={image} 
+                        alt={title}
+                        className="w-full h-48 object-cover rounded-md mb-4 cursor-pointer glow-animation"
+                        onClick={() => speakText(audioText)}
+                    />
+                    <button 
+                        className={`px-4 py-2 rounded-md ${isSuccess ? 'bg-green-500 text-white' : 'bg-red-500 text-white'}`}
+                        onClick={() => speakText(audioText)}
+                    >
+                        {isSuccess ? "Successful - Green Flags" : "Move On - Red Flags"}
+                    </button>
+                </div>
+            );
+        };
+
+        // Main App component
+        const App = () => {
+            const [showContent, setShowContent] = useState(true);
+
+            const relationshipData = [
+                {
+                    title: "Concubinage",
+                    description: "A historical form of relationship where one partner has secondary status but is recognized.",
+                    image: "https://picsum.photos/seed/concubinage/400/300.jpg",
+                    audioText: "Concubinage refers to a historical relationship model where one partner holds secondary status but is acknowledged within certain cultural contexts.",
+                    isSuccess: true
+                },
+                {
+                    title: "Adultery",
+                    description: "A relationship involving infidelity outside of marriage vows.",
+                    image: "https://picsum.photos/seed/adultery/400/300.jpg",
+                    audioText: "Adultery involves breaking marital vows through extramarital relationships, which often leads to trust issues and relationship breakdown.",
+                    isSuccess: false
+                },
+                {
+                    title: "Polygamy",
+                    description: "A relationship structure involving multiple spouses simultaneously.",
+                    image: "https://picsum.photos/seed/polygamy/400/300.jpg",
+                    audioText: "Polygamy refers to the practice of having multiple spouses at the same time, which can take various forms across different cultures.",
+                    isSuccess: true
+                },
+                {
+                    title: "Monogamy",
+                    description: "Traditional relationship structure with only one spouse.",
+                    image: "https://picsum.photos/seed/monogamy/400/300.jpg",
+                    audioText: "Monogamy is the traditional Western relationship structure where an individual has only one spouse at a time.",
+                    isSuccess: false
+                },
+                {
+                    title: "Bigamy",
+                    description: "Illegal practice of marrying someone while still legally married to another person.",
+                    image: "https://picsum.photos/seed/bigamy/400/300.jpg",
+                    audioText: "Bigamy is the illegal act of marrying a second person while still being legally married to the first spouse.",
+                    isSuccess: false
+                }
+            ];
+
+            return (
+                <div className="container mx-auto px-4 py-8 max-w-4xl">
+                    <h1 className="text-3xl font-bold text-center mb-8">Understanding Polygamy Relationships</h1>
+                    
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        {relationshipData.map((item, index) => (
+                            <RelationshipCard 
+                                key={index}
+                                title={item.title}
+                                description={item.description}
+                                image={item.image}
+                                audioText={item.audioText}
+                                isSuccess={item.isSuccess}
+                            />
+                        ))}
+                    </div>
+
+                    <div className="mt-8 bg-gray-100 p-6 rounded-lg">
+                        <h2 className="text-xl font-bold mb-4">Important Considerations</h2>
+                        <p className="mb-4">
+                            When exploring alternative relationship structures, it's crucial to consider legal implications, emotional well-being, and mutual consent.
+                        </p>
+                        <p className="mb-4">
+                            Every relationship dynamic requires open communication, respect, and understanding between all parties involved.
+                        </p>
+                        <p className="mb-4">
+                            Cultural and religious perspectives on relationships vary significantly across societies.
+                        </p>
+                    </div>
+
+                    <div className="mt-8 text-center">
+                        <p className="text-sm text-gray-600">
+                            Note: This information is for educational purposes only. Always consult professionals for personal relationship advice.
+                        </p>
+                    </div>
+                </div>
+            );
+        };
+
+        ReactDOM.render(<App />, document.getElementById('root'));
+    </script>
+</body>
+</html>
